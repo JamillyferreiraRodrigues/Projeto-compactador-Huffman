@@ -11,4 +11,5 @@ def ordenar_lista():
 
     return dados_frequencia
 
-
+if __name__ == "__main__":
+    ordenar_lista()

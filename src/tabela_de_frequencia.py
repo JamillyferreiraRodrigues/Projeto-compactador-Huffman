@@ -20,3 +20,6 @@ def gerar_frequencia():
             lista_frequencias.append((i, tabela_de_frequencia[i]))
             
     return lista_frequencias  # Envia os dados para quem chamar a função
+
+if __name__ == "__main__":
+    gerar_frequencia()
