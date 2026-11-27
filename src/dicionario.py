@@ -42,8 +42,8 @@ def imprimir_dicionario(dicionario):
             print(f"Byte: {byte:3d} | Caractere: {chr(byte)!r:6} | Código: {codigo}")
 
 # Função principal
-def main():
-    raiz = construir_arvore()
+def main(nome_arquivo):
+    raiz = construir_arvore(nome_arquivo) 
     if raiz is None:
         return
 
@@ -61,4 +61,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main();
+    main(input("Nome do arquivo: "))

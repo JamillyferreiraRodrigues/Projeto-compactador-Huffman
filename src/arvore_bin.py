@@ -7,12 +7,11 @@ class NoArvore:
         self.esquerda = None
         self.direita = None
 
-def construir_arvore():
-    bytes_frequencia = ordenar_lista()
-
+def construir_arvore(nome_arquivo):
+    bytes_frequencia = ordenar_lista(nome_arquivo)
+   
     if not bytes_frequencia:
-        print("A lista está vazia!")
-        return
+        return None 
 
     # 1. Transforma todos os pares (byte, frequencia) em objetos NoArvore
     lista_nos = []
@@ -38,5 +37,6 @@ def construir_arvore():
     
     return raiz
 if __name__ == "__main__":
-    raiz = construir_arvore()
-    print("Frequência da raiz:", raiz.frequencia)
+    raiz = construir_arvore(input("Nome do arquivo: "))
+    if raiz:
+        print("Frequência da raiz:", raiz.frequencia)

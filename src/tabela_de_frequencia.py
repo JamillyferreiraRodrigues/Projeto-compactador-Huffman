@@ -1,8 +1,7 @@
 TABELA_DE_FREQUENCIA_TAM = 256 
 
-def gerar_frequencia():
+def gerar_frequencia(nome_arquivo):
     tabela_de_frequencia = [0] * TABELA_DE_FREQUENCIA_TAM
-    nome_arquivo = input("Digite o nome do arquivo (ex: exemplo.txt): ")
 
     with open(nome_arquivo, "rb") as arquivo:
         dados = arquivo.read()
@@ -22,4 +21,5 @@ def gerar_frequencia():
     return lista_frequencias  # Envia os dados para quem chamar a função
 
 if __name__ == "__main__":
-    gerar_frequencia()
+    nome = input("Digite o nome do arquivo (ex: exemplo.txt): ")
+    gerar_frequencia(nome)

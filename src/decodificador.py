@@ -1,6 +1,5 @@
 from arvore_bin import NoArvore
 
-# Funções para descompactar um arquivo 
 def ler_arvore(it):
     # Pré-ordem: 1 = folha (próximo byte é o símbolo), 0 = nó interno
     if next(it) == 1:
@@ -10,22 +9,30 @@ def ler_arvore(it):
     no.direita = ler_arvore(it)
     return no
 
+def gerar_nome_saida(nome_huff):
+    base = nome_huff[:-5] if nome_huff.endswith(".huff") else nome_huff
+
+    raiz, ponto, extensao = base.rpartition(".")
+    if ponto:
+        return f"{raiz}_descompactado.{extensao}"
+    return f"{base}_descompactado"  
+
 def descompactar(nome_arquivo):
     with open(nome_arquivo, "rb") as f:
         dados = f.read()
 
-    # Recupera o tamanho original do arquivo 
     tamanho = int.from_bytes(dados[:4], "big")
     resultado = bytearray()
 
-    # Recupera a árvore e decodifica os dados
     if tamanho:
         it = iter(dados[4:])
         raiz = ler_arvore(it)
+        
+    if raiz.esquerda is None and raiz.direita is None:
+        resultado.extend([raiz.byte] * tamanho)     # símbolo único
+    else:
         atual = raiz
-
-        # Decodifica os bits do arquivo compactado
-        for byte in it:                      # o iterador já está após a árvore
+        for byte in it:
             for i in range(7, -1, -1):
                 atual = atual.direita if (byte >> i) & 1 else atual.esquerda
                 if atual.esquerda is None and atual.direita is None:
@@ -36,8 +43,7 @@ def descompactar(nome_arquivo):
             if len(resultado) == tamanho:
                 break
 
-    # Salva o arquivo descompactado
-    nome_saida = nome_arquivo[:-5] if nome_arquivo.endswith(".huff") else nome_arquivo + ".descompactado"
+    nome_saida = gerar_nome_saida(nome_arquivo)
     with open(nome_saida, "wb") as f:
         f.write(resultado)
 

@@ -55,27 +55,29 @@ def salvar_arquivo_compactado(nome_saida, raiz, dicionario, dados_originais):
     print(f"Tamanho compactado: {len(cabecalho_tamanho) + len(cabecalho_arvore) + len(corpo)} bytes")
 
 
-def main():
-    # 1. Constrói a árvore (vai pedir o nome do arquivo dentro de gerar_frequencia)
-    raiz = construir_arvore()
-    if raiz is None:
-        return
+def compactar(nome_arquivo):
 
-    # 2. Lê os dados originais do arquivo para codificar
-    nome_arquivo = input("\nConfirme o nome do arquivo original para compactar: ")
+    #  Lê os dados originais do arquivo para codificar
     with open(nome_arquivo, "rb") as f:
         dados_originais = f.read()
+        
+    nome_saida = nome_arquivo + ".huff"
 
-    # 3. Gera o dicionário usando as suas funções
+     # Arquivo vazio: só o cabeçalho de tamanho (4 bytes com valor 0)
+    if len(dados_originais) == 0:
+        with open(nome_saida, "wb") as f:
+            f.write((0).to_bytes(4, "big"))
+        return
+
+    raiz = construir_arvore(nome_arquivo)
+
     altura = altura_arvore(raiz)
-    colunas = max(altura, 1)
+    colunas = max(altura_arvore(raiz), 1)
     dicionario = aloca_dicionario(colunas)
     gerar_dicionario(dicionario, raiz, [], colunas)
 
-    # 4. Salva o arquivo .huff
-    nome_saida = nome_arquivo + ".huff"
     salvar_arquivo_compactado(nome_saida, raiz, dicionario, dados_originais)
 
 
 if __name__ == "__main__":
-    main()
+    compactar(input("Nome do arquivo: "))
