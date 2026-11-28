@@ -33,18 +33,24 @@ def serializar_arvore(no, saida):
 
 
 def salvar_arquivo_compactado(nome_saida, raiz, dicionario, dados_originais):
-    # Etapa 2: Tamanho original em 4 bytes (big-endian)
+    # Tamanho original em 4 bytes (big-endian)
     cabecalho_tamanho = len(dados_originais).to_bytes(4, "big")
 
-    # Etapa 3: Serializa a árvore dentro de um bytearray
+    # Serializa a árvore dentro de um bytearray
     cabecalho_arvore = bytearray()
     serializar_arvore(raiz, cabecalho_arvore)
 
-    # Etapa 1: Gera o corpo compactado já com zero-padding
-    bits = codificar_texto(dicionario, dados_originais)
-    corpo = bits_para_bytes(bits)
+    # Gera o corpo compactado já com zero-padding
+    # Corpo: vazio se houver um único símbolo
+    raiz_e_folha = raiz.esquerda is None and raiz.direita is None
 
-    # Etapa 4: Grava tudo em ordem no arquivo binário
+    if raiz_e_folha:
+        corpo = bytearray()
+    else:
+        bits = codificar_texto(dicionario, dados_originais)
+        corpo = bits_para_bytes(bits)
+
+    # Grava tudo em ordem no arquivo binário
     with open(nome_saida, "wb") as f:
         f.write(cabecalho_tamanho)   # 1º: 4 bytes do tamanho original
         f.write(cabecalho_arvore)    # 2º: árvore em pré-ordem

@@ -9,8 +9,6 @@ def gerar_frequencia(nome_arquivo):
     for byte in dados:
         tabela_de_frequencia[byte] += 1
 
-    print(f"Quantidade de bytes: {len(dados)}")
-    
     # Criamos uma lista combinando o índice (byte) e a frequência dele
     lista_frequencias = []
     for i in range(TABELA_DE_FREQUENCIA_TAM):
