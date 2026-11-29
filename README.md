@@ -12,7 +12,7 @@ O algoritmo realiza a compressão a partir da frequência de ocorrência dos sí
 ## Requisitos e dependências
 
 - Python 3 instalado no computador.
-- Bibliotecas padrão do Python: `sys` e `math`.
+- Bibliotecas padrão do Python: `sys`, `random` e `math`.
 
 Não é necessária a instalação de bibliotecas externas.
 
