@@ -30,6 +30,13 @@ Não é necessária a instalação de bibliotecas externas.
 
 O arquivo que será compactado deve estar na mesma pasta que contém o diretório src.
 
+## Pasta testes
+A.txt - arquivo contendo um único símbolo distinto repetido 106 vezes 
+Freq proximas.bin - arquivo em que os 256 valores de byte ocorrem com frequências muito próximas.
+gerador.py - programa gerador que produza um arquivo de 5×106 bytes com fonte sintética e entropia conhecida do corpus experimental exclusivo da dupla.
+um_byte.txt - arquivo com um único byte;
+vazio.txt - arquivo de entrada vazio (0 bytes);
+
 ## Como executar
 
 Abra o terminal na pasta onde está o `meucompactador.py`.
